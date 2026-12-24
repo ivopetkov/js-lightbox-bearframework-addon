@@ -35,18 +35,18 @@ ivoPetkov.bearFrameworkAddons.jsLightbox = ivoPetkov.bearFrameworkAddons.jsLight
     var disableBodyScrollbars = function () {
         if (!bodyScrollbarsDisabled) {
             var documentBody = document.body;
-            documentBody.style.overflow = 'hidden';
             if (documentBody.scrollHeight > window.innerHeight) {
-                documentBody.style.marginRight = getBodyScrollbarSize() + 'px';
+                document.documentElement.style.setProperty('scrollbar-gutter', 'stable');
             }
+            documentBody.style.setProperty('overflow', 'hidden');
             bodyScrollbarsDisabled = true;
         }
     };
     var enableBodyScrollbars = function () {
         if (bodyScrollbarsDisabled) {
             var documentBody = document.body;
-            documentBody.style.overflow = 'auto';
-            documentBody.style.marginRight = 'auto';
+            document.documentElement.style.removeProperty('scrollbar-gutter');
+            documentBody.style.removeProperty('overflow')
             bodyScrollbarsDisabled = false;
         }
     };
@@ -86,41 +86,6 @@ ivoPetkov.bearFrameworkAddons.jsLightbox = ivoPetkov.bearFrameworkAddons.jsLight
             }
         }
     }
-
-    var bodyScroolbarSizeCache = null;
-    var getBodyScrollbarSize = function () {
-        if (bodyScroolbarSizeCache !== null) {
-            return bodyScroolbarSizeCache;
-        }
-
-        var documentBody = document.body;
-
-        var inner = document.createElement('p');
-        inner.style.width = "100%";
-        inner.style.height = "200px";
-
-        var outer = document.createElement('div');
-        outer.style.position = "absolute";
-        outer.style.top = "-10000px";
-        outer.style.left = "-10000px";
-        outer.style.visibility = "hidden";
-        outer.style.width = "200px";
-        outer.style.height = "150px";
-        outer.style.overflow = "hidden";
-        outer.appendChild(inner);
-
-        documentBody.appendChild(outer);
-        var w1 = inner.offsetWidth;
-        outer.style.overflow = 'scroll';
-        var w2 = inner.offsetWidth;
-        if (w1 === w2) {
-            w2 = outer.clientWidth;
-        }
-
-        documentBody.removeChild(outer);
-
-        return bodyScroolbarSizeCache = w1 - w2;
-    };
 
     var open = function (html, options) {
 
